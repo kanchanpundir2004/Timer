@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIME — World Clock Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Ambient background glow elements -->
+    <div class="glow-orb glow-1" aria-hidden="true"></div>
+    <div class="glow-orb glow-2" aria-hidden="true"></div>
+    <div class="glow-orb glow-3" aria-hidden="true"></div>
+
+    <!-- Top Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-brand">
+                <span class="brand-dot"></span>
+                <span class="brand-name">TIME</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#world-clock" class="nav-link">World Clock</a>
+                <a href="#about" class="nav-link">About</a>
+            </nav>
+            <div class="nav-badge">
+                <span class="live-pulse"></span>
+                <span>LIVE SYNC</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard Container -->
+    <main class="main-wrapper">
+        <!-- Hero Section with Primary Focal Clock -->
+        <section class="hero-section" id="home">
+            <div class="hero-badge">PRECISION CHRONOMETRY</div>
+            <h1 class="hero-title">TIME, BEAUTIFULLY DISPLAYED.</h1>
+            <p class="hero-subtitle">A simple and elegant way to experience time across global horizons.</p>
+
+            <!-- Main Focal Clock Card -->
+            <div class="main-clock-card">
+                <div class="card-glow-bar"></div>
+                <div class="clock-card-header">
+                    <div class="location-pill">
+                        <span class="pulse-dot"></span>
+                        <span>LOCAL SYSTEM TIME</span>
+                    </div>
+                    <span class="primary-badge">PRIMARY CLOCK</span>
+                </div>
+
+                <!-- Main Time Display (#head) -->
+                <div class="time-wrapper">
+                    <div id="head" class="main-time">--:--:--</div>
+                </div>
+
+                <!-- Formatted Date Display -->
+                <div id="date-display" class="main-date">--------, ------ --, ----</div>
+
+                <!-- Clock Info Row -->
+                <div class="clock-info-row">
+                    <div class="info-col">
+                        <span class="info-label">TIMEZONE</span>
+                        <span class="info-val">Local System</span>
+                    </div>
+                    <div class="info-sep"></div>
+                    <div class="info-col">
+                        <span class="info-label">INTERVAL</span>
+                        <span class="info-val">1000ms Refresh</span>
+                    </div>
+                    <div class="info-sep"></div>
+                    <div class="info-col">
+                        <span class="info-label">STATUS</span>
+                        <span class="info-val status-active">ONLINE</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- World Clock Section -->
+        <section class="world-clock-section" id="world-clock">
+            <div class="section-title-wrap">
+                <span class="section-tag">GLOBAL TIMEZONES</span>
+                <h2 class="section-title">World Clock</h2>
+                <p class="section-sub">Live synchronized time across major global hubs.</p>
+            </div>
+
+            <div class="cities-grid">
+                <!-- New York -->
+                <article class="city-card city-sky">
+                    <div class="city-accent"></div>
+                    <div class="city-header">
+                        <div>
+                            <h3 class="city-name">New York</h3>
+                            <p class="city-country">United States</p>
+                        </div>
+                        <span class="city-tz">EDT</span>
+                    </div>
+                    <div id="time-ny" class="city-time">--:--:--</div>
+                    <div class="city-footer">
+                        <span class="city-offset">UTC -04:00</span>
+                        <span class="city-tag">America / NY</span>
+                    </div>
+                </article>
+
+                <!-- London -->
+                <article class="city-card city-indigo">
+                    <div class="city-accent"></div>
+                    <div class="city-header">
+                        <div>
+                            <h3 class="city-name">London</h3>
+                            <p class="city-country">United Kingdom</p>
+                        </div>
+                        <span class="city-tz">BST</span>
+                    </div>
+                    <div id="time-london" class="city-time">--:--:--</div>
+                    <div class="city-footer">
+                        <span class="city-offset">UTC +01:00</span>
+                        <span class="city-tag">Europe / London</span>
+                    </div>
+                </article>
+
+                <!-- Dubai -->
+                <article class="city-card city-violet">
+                    <div class="city-accent"></div>
+                    <div class="city-header">
+                        <div>
+                            <h3 class="city-name">Dubai</h3>
+                            <p class="city-country">United Arab Emirates</p>
+                        </div>
+                        <span class="city-tz">GST</span>
+                    </div>
+                    <div id="time-dubai" class="city-time">--:--:--</div>
+                    <div class="city-footer">
+                        <span class="city-offset">UTC +04:00</span>
+                        <span class="city-tag">Asia / Dubai</span>
+                    </div>
+                </article>
+
+                <!-- Tokyo -->
+                <article class="city-card city-rose">
+                    <div class="city-accent"></div>
+                    <div class="city-header">
+                        <div>
+                            <h3 class="city-name">Tokyo</h3>
+                            <p class="city-country">Japan</p>
+                        </div>
+                        <span class="city-tz">JST</span>
+                    </div>
+                    <div id="time-tokyo" class="city-time">--:--:--</div>
+                    <div class="city-footer">
+                        <span class="city-offset">UTC +09:00</span>
+                        <span class="city-tag">Asia / Tokyo</span>
+                    </div>
+                </article>
+
+                <!-- Sydney -->
+                <article class="city-card city-teal">
+                    <div class="city-accent"></div>
+                    <div class="city-header">
+                        <div>
+                            <h3 class="city-name">Sydney</h3>
+                            <p class="city-country">Australia</p>
+                        </div>
+                        <span class="city-tz">AEST</span>
+                    </div>
+                    <div id="time-sydney" class="city-time">--:--:--</div>
+                    <div class="city-footer">
+                        <span class="city-offset">UTC +10:00</span>
+                        <span class="city-tag">Australia / Sydney</span>
+                    </div>
+                </article>
+
+                <!-- Singapore -->
+                <article class="city-card city-amber">
+                    <div class="city-accent"></div>
+                    <div class="city-header">
+                        <div>
+                            <h3 class="city-name">Singapore</h3>
+                            <p class="city-country">Singapore</p>
+                        </div>
+                        <span class="city-tz">SGT</span>
+                    </div>
+                    <div id="time-singapore" class="city-time">--:--:--</div>
+                    <div class="city-footer">
+                        <span class="city-offset">UTC +08:00</span>
+                        <span class="city-tag">Asia / Singapore</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about-section" id="about">
+            <div class="about-card">
+                <div class="about-grid">
+                    <div class="about-item">
+                        <div class="about-icon">◈</div>
+                        <h4 class="about-title">Modular & Clean JS</h4>
+                        <p class="about-desc">Easy to read and customize with standard JavaScript Date and IANA timezone
+                            parameters.</p>
+                    </div>
+                    <div class="about-item">
+                        <div class="about-icon">◇</div>
+                        <h4 class="about-title">Glassmorphic UI</h4>
+                        <p class="about-desc">Polished backdrop blurs, luminous top-border highlights, and deep cosmic
+                            gradient themes.</p>
+                    </div>
+                    <div class="about-item">
+                        <div class="about-icon">○</div>
+                        <h4 class="about-title">Responsive Layout</h4>
+                        <p class="about-desc">Fluid CSS Grid and Flexbox layouts adapt seamlessly across desktops,
+                            tablets, and mobile screens.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <span class="footer-brand">TIME</span>
+            <span class="footer-text">Clean & Precision Multi-Timezone Dashboard</span>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
